@@ -1,0 +1,8 @@
+Title: Validate a local product catalog import before publishing
+Area: Product data
+
+Product management needs a local PIM stand-in for validating a small export of power supplies. Implement platform_app.catalog.load_catalog(csv_text). Accept UTF-8 CSV text with the exact columns sku,name,power_watts,lifecycle in that order. Return a dict keyed by the normalized SKU (trimmed and uppercased). Each product record should expose the trimmed name, positive finite Decimal power_watts, and normalized lifecycle (active or discontinued). A normalized SKU must contain only ASCII letters, digits and hyphens and start with a letter or digit.
+
+Reject an empty catalog, invalid or missing fields, unknown lifecycle, duplicate SKUs after normalization, non-finite power values, and incorrect headers or extra row fields. Raise CatalogError (a ValueError) with an actionable message, including the CSV row for data errors. No partial catalog should be returned when a row is invalid.
+
+Acceptance: load a valid two-product export and assert its normalized SKU and values. Reject case/whitespace duplicates, invalid lifecycle, malformed records, and non-positive or non-finite wattage. Use only synthetic catalog data.

@@ -1,0 +1,8 @@
+Title: Keep datasheet QR links stable across locales and revisions
+Area: Documents
+
+Add platform_app.documents.resolve_datasheet(sku, locale, records). The caller supplies local manifest records as dicts with sku, locale, version (positive integer), state (published or draft), and asset_path (relative URL path beginning /assets/). Normalize SKU case and surrounding whitespace, and normalize the locale case and hyphen/underscore separator. Return a dict with stable_path, asset_path, locale and version, or None when neither the requested locale nor English has a published datasheet. Use /documents/<UPPERCASE-SKU>/datasheet as stable_path. Requested locale wins over English, even if English has a higher version. Within a locale select the highest published version. A draft must never become a destination.
+
+Treat invalid SKU or locale requests as ValueError. Treat an ambiguous highest published revision for the chosen locale as ValueError, so routing does not depend on manifest row order. Only return local /assets/ paths. There is no external document service.
+
+Acceptance: check exact normalized locale and latest published version, English fallback, no match, and an ambiguous revision. Verify that adding a published revision changes the selected local asset and leaves the public URL stable.

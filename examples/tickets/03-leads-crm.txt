@@ -1,0 +1,8 @@
+Title: Route consented quote requests into a local CRM queue
+Area: Leads & CRM
+
+Implement platform_app.leads.submit_quote(db_path, *, request_id, company, country, sku, consent) using Python's local SQLite as the CRM stand-in. Return a dict with request_id, company, country, sku, route. Trim text values, uppercase country and SKU, and require explicit consent (the boolean True). Company must be non-empty, country must be a two-letter ASCII code, and request ID and SKU must be non-empty ASCII letters/digits/hyphens (IDs are case-sensitive, SKUs are not). Use synthetic company names. No contact data, email, and no external CRM.
+
+Route normalized DE to eu-sales, IN to apac-sales, and other valid country codes to global-sales. Store the normalized record in a quote_requests table keyed by request_id. The same ID and normalized payload should return the existing record with exactly one row stored. Conflicting details for an existing ID or invalid inputs must raise QuoteError (a ValueError) without changing any stored quote.
+
+Acceptance: exercise each route and prove persistence across separate connections, verify duplicate replay and conflicting replay, and check that absent consent and invalid fields do not insert rows. Use temporary SQLite files in the tests.
