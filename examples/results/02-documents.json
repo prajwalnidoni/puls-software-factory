@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "20261211T110237Z-02-documents-a5573c",
+  "ticket": "02-documents.txt",
+  "started_at_utc": "2026-12-11T11:02:37.613399+00:00",
+  "provider": "codex-cli",
+  "model_requested": null,
+  "status": "passed",
+  "summary": "14 tests passed. Committed 2 changed files.",
+  "agent_summary": "Proposed a local datasheet resolver that keeps the public URL stable as published assets change. The proposal includes executable unittest coverage. Tests were not run in this turn.",
+  "assumptions": [
+    "SKU syntax follows the catalog. Locales use an ASCII language tag with optional subtags and normalize to lowercase with hyphens. English fallback uses the exact tag en.",
+    "Multiple rows at the highest published version in the chosen locale are treated as ambiguous, including identical rows.",
+    "An unsafe asset path on the chosen revision raises ValueError. The resolver accepts percent escapes for filename characters but rejects encoded separators, encoded percent signs, and traversal segments."
+  ],
+  "remaining": [],
+  "acceptance": [
+    {
+      "criterion": "Normalize the SKU and locale, prefer the requested locale, and select its highest published revision.",
+      "tests": [
+        "tests.test_documents.DatasheetTests.test_normalized_locale_and_latest_published"
+      ]
+    },
+    {
+      "criterion": "Fall back to the highest published English revision when the requested locale has no published revision.",
+      "tests": [
+        "tests.test_documents.DatasheetTests.test_english_fallback"
+      ]
+    },
+    {
+      "criterion": "Return None when neither eligible locale has a published revision for the SKU.",
+      "tests": [
+        "tests.test_documents.DatasheetTests.test_no_match"
+      ]
+    },
+    {
+      "criterion": "Reject a tied highest published revision in the chosen locale regardless of row order.",
+      "tests": [
+        "tests.test_documents.DatasheetTests.test_ambiguous_highest_revision"
+      ]
+    },
+    {
+      "criterion": "Publishing a new revision changes the selected asset while preserving the public URL.",
+      "tests": [
+        "tests.test_documents.DatasheetTests.test_public_url_survives_new_revision"
+      ]
+    },
+    {
+      "criterion": "Reject invalid request values and unsafe destinations.",
+      "tests": [
+        "tests.test_documents.DatasheetTests.test_invalid_requests",
+        "tests.test_documents.DatasheetTests.test_unsafe_assets"
+      ]
+    }
+  ],
+  "base_commit": "ea444cb4a932e2801b7d196eb28877777ff1b585",
+  "commit": "9ab5d59eb80207fde23b1ce8542bc48f94dfb6d6",
+  "changed_files": [
+    "platform_app/documents.py",
+    "tests/test_documents.py"
+  ],
+  "attempts": [
+    {
+      "number": 1,
+      "agent_seconds": 61.453,
+      "usage": {
+        "input_tokens": 20767,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2651,
+        "reasoning_output_tokens": 162
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 7,
+        "passed_tests": [
+          "tests.test_catalog.CatalogTests.test_loads_two_normalized_products",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_fields",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_wattage",
+          "tests.test_catalog.CatalogTests.test_rejects_malformed_records",
+          "tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate",
+          "tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record"
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "output": "test_loads_two_normalized_products (tests.test_catalog.CatalogTests.test_loads_two_normalized_products) ... ok\ntest_rejects_invalid_fields (tests.test_catalog.CatalogTests.test_rejects_invalid_fields) ... ok\ntest_rejects_invalid_headers_and_empty_catalogs (tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs) ... ok\ntest_rejects_invalid_wattage (tests.test_catalog.CatalogTests.test_rejects_invalid_wattage) ... ok\ntest_rejects_malformed_records (tests.test_catalog.CatalogTests.test_rejects_malformed_records) ... ok\ntest_rejects_normalized_duplicate (tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate) ... ok\ntest_reports_physical_line_after_multiline_record (tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n",
+        "exit_code": 0,
+        "elapsed_seconds": 0.188
+      },
+      "verification": {
+        "passed": true,
+        "tests_run": 14,
+        "passed_tests": [
+          "tests.test_catalog.CatalogTests.test_loads_two_normalized_products",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_fields",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_wattage",
+          "tests.test_catalog.CatalogTests.test_rejects_malformed_records",
+          "tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate",
+          "tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record",
+          "tests.test_documents.DatasheetTests.test_ambiguous_highest_revision",
+          "tests.test_documents.DatasheetTests.test_english_fallback",
+          "tests.test_documents.DatasheetTests.test_invalid_requests",
+          "tests.test_documents.DatasheetTests.test_no_match",
+          "tests.test_documents.DatasheetTests.test_normalized_locale_and_latest_published",
+          "tests.test_documents.DatasheetTests.test_public_url_survives_new_revision",
+          "tests.test_documents.DatasheetTests.test_unsafe_assets"
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "output": "test_loads_two_normalized_products (tests.test_catalog.CatalogTests.test_loads_two_normalized_products) ... ok\ntest_rejects_invalid_fields (tests.test_catalog.CatalogTests.test_rejects_invalid_fields) ... ok\ntest_rejects_invalid_headers_and_empty_catalogs (tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs) ... ok\ntest_rejects_invalid_wattage (tests.test_catalog.CatalogTests.test_rejects_invalid_wattage) ... ok\ntest_rejects_malformed_records (tests.test_catalog.CatalogTests.test_rejects_malformed_records) ... ok\ntest_rejects_normalized_duplicate (tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate) ... ok\ntest_reports_physical_line_after_multiline_record (tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record) ... ok\ntest_ambiguous_highest_revision (tests.test_documents.DatasheetTests.test_ambiguous_highest_revision) ... ok\ntest_english_fallback (tests.test_documents.DatasheetTests.test_english_fallback) ... ok\ntest_invalid_requests (tests.test_documents.DatasheetTests.test_invalid_requests) ... ok\ntest_no_match (tests.test_documents.DatasheetTests.test_no_match) ... ok\ntest_normalized_locale_and_latest_published (tests.test_documents.DatasheetTests.test_normalized_locale_and_latest_published) ... ok\ntest_public_url_survives_new_revision (tests.test_documents.DatasheetTests.test_public_url_survives_new_revision) ... ok\ntest_unsafe_assets (tests.test_documents.DatasheetTests.test_unsafe_assets) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n",
+        "exit_code": 0,
+        "elapsed_seconds": 0.218
+      }
+    }
+  ],
+  "ticket_sha256": "09fcecc6f0e1f24ed1e26d26281f5af80fea6fd33cc2f37194e18529c3590eb2",
+  "elapsed_seconds": 62.547,
+  "usage": {
+    "input_tokens": 20767,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2651,
+    "reasoning_output_tokens": 162
+  },
+  "usage_complete": true
+}

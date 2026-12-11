@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_id": "20261211T110139Z-01-product-data-5654c1",
+  "ticket": "01-product-data.txt",
+  "started_at_utc": "2026-12-11T11:01:39.405414+00:00",
+  "provider": "codex-cli",
+  "model_requested": null,
+  "status": "passed",
+  "summary": "7 tests passed. Committed 2 changed files.",
+  "agent_summary": "Proposed a standard-library catalog loader that validates every CSV record before returning the catalog. Validation errors identify the field and the starting CSV line when applicable. Added seven executable unittest checks. The tests were not run in this proposal step.",
+  "assumptions": [
+    "The caller supplies decoded UTF-8 text as a Python str. The header must match exactly, including case and spacing.",
+    "Product records are dictionaries. SKU characters must be ASCII after trimming and before uppercasing, so Unicode case conversion cannot turn an invalid SKU into a valid one.",
+    "CSV row numbers refer to physical lines. A multiline record is reported at its starting line."
+  ],
+  "remaining": [],
+  "acceptance": [
+    {
+      "criterion": "Load a synthetic two-product export and return normalized SKUs, trimmed names, Decimal wattage, and normalized lifecycle values.",
+      "tests": [
+        "test_loads_two_normalized_products"
+      ]
+    },
+    {
+      "criterion": "Reject duplicates after trimming and uppercasing SKUs, with the duplicate row and SKU in the error.",
+      "tests": [
+        "test_rejects_normalized_duplicate"
+      ]
+    },
+    {
+      "criterion": "Reject unknown lifecycle values and missing or invalid fields with row-specific errors.",
+      "tests": [
+        "test_rejects_invalid_fields"
+      ]
+    },
+    {
+      "criterion": "Reject incorrect headers, empty catalogs, and malformed CSV records, including extra fields and invalid records after a valid record.",
+      "tests": [
+        "test_rejects_invalid_headers_and_empty_catalogs",
+        "test_rejects_malformed_records",
+        "test_reports_physical_line_after_multiline_record"
+      ]
+    },
+    {
+      "criterion": "Reject invalid, non-positive, and non-finite wattage and expose CatalogError as a ValueError.",
+      "tests": [
+        "test_rejects_invalid_wattage"
+      ]
+    }
+  ],
+  "base_commit": "993284c516c09dfacce2858135766dd2317b7a9d",
+  "commit": "ea444cb4a932e2801b7d196eb28877777ff1b585",
+  "changed_files": [
+    "platform_app/catalog.py",
+    "tests/test_catalog.py"
+  ],
+  "attempts": [
+    {
+      "number": 1,
+      "agent_seconds": 57.047,
+      "usage": {
+        "input_tokens": 18831,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2449,
+        "reasoning_output_tokens": 99
+      },
+      "verification": {
+        "passed": true,
+        "tests_run": 7,
+        "passed_tests": [
+          "tests.test_catalog.CatalogTests.test_loads_two_normalized_products",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_fields",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_wattage",
+          "tests.test_catalog.CatalogTests.test_rejects_malformed_records",
+          "tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate",
+          "tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record"
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "output": "test_loads_two_normalized_products (tests.test_catalog.CatalogTests.test_loads_two_normalized_products) ... ok\ntest_rejects_invalid_fields (tests.test_catalog.CatalogTests.test_rejects_invalid_fields) ... ok\ntest_rejects_invalid_headers_and_empty_catalogs (tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs) ... ok\ntest_rejects_invalid_wattage (tests.test_catalog.CatalogTests.test_rejects_invalid_wattage) ... ok\ntest_rejects_malformed_records (tests.test_catalog.CatalogTests.test_rejects_malformed_records) ... ok\ntest_rejects_normalized_duplicate (tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate) ... ok\ntest_reports_physical_line_after_multiline_record (tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n",
+        "exit_code": 0,
+        "elapsed_seconds": 0.203
+      }
+    }
+  ],
+  "ticket_sha256": "2eaafce8dff15b2b6ce3e4fdf5ea0e19f4772616b1bee79371dc4042edfad9b1",
+  "elapsed_seconds": 57.937,
+  "usage": {
+    "input_tokens": 18831,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2449,
+    "reasoning_output_tokens": 99
+  },
+  "usage_complete": true
+}

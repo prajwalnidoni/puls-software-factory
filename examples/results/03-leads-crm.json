@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "run_id": "20261211T110340Z-03-leads-crm-8b65a4",
+  "ticket": "03-leads-crm.txt",
+  "started_at_utc": "2026-12-11T11:03:40.473875+00:00",
+  "provider": "codex-cli",
+  "model_requested": null,
+  "status": "passed",
+  "summary": "20 tests passed. Committed 2 changed files.",
+  "agent_summary": "Proposes a local SQLite quote queue that validates consent and fields, routes normalized requests, and handles duplicate and conflicting replays in one transaction. Includes unittest checks against temporary database files. The checks were not run for this proposal.",
+  "assumptions": [
+    "Country validation follows the ticket’s two-letter ASCII rule without checking an assigned-country list.",
+    "Omitting consent has the same effect as passing None and raises QuoteError."
+  ],
+  "remaining": [],
+  "acceptance": [
+    {
+      "criterion": "Normalize fields, route DE to eu-sales, IN to apac-sales, and other valid codes to global-sales, and verify persistence from fresh connections.",
+      "tests": [
+        "tests.test_leads.QuoteTests.test_routes_and_persistence"
+      ]
+    },
+    {
+      "criterion": "Return the existing normalized record on duplicate replay and store exactly one row. Treat request IDs as case-sensitive.",
+      "tests": [
+        "tests.test_leads.QuoteTests.test_normalized_replay_stores_one_row",
+        "tests.test_leads.QuoteTests.test_request_ids_are_case_sensitive"
+      ]
+    },
+    {
+      "criterion": "Raise QuoteError for a conflicting replay and preserve the original row.",
+      "tests": [
+        "tests.test_leads.QuoteTests.test_conflicting_replays_preserve_original"
+      ]
+    },
+    {
+      "criterion": "Require the boolean True and reject invalid fields without inserting or changing any rows.",
+      "tests": [
+        "tests.test_leads.QuoteTests.test_requires_explicit_consent",
+        "tests.test_leads.QuoteTests.test_rejects_invalid_fields"
+      ]
+    }
+  ],
+  "base_commit": "9ab5d59eb80207fde23b1ce8542bc48f94dfb6d6",
+  "commit": "4763944c26cce7bab7d51933fb83803e974ea25f",
+  "changed_files": [
+    "platform_app/leads.py",
+    "tests/test_leads.py"
+  ],
+  "attempts": [
+    {
+      "number": 1,
+      "agent_seconds": 56.297,
+      "usage": {
+        "input_tokens": 22794,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2399,
+        "reasoning_output_tokens": 54
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 14,
+        "passed_tests": [
+          "tests.test_catalog.CatalogTests.test_loads_two_normalized_products",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_fields",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_wattage",
+          "tests.test_catalog.CatalogTests.test_rejects_malformed_records",
+          "tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate",
+          "tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record",
+          "tests.test_documents.DatasheetTests.test_ambiguous_highest_revision",
+          "tests.test_documents.DatasheetTests.test_english_fallback",
+          "tests.test_documents.DatasheetTests.test_invalid_requests",
+          "tests.test_documents.DatasheetTests.test_no_match",
+          "tests.test_documents.DatasheetTests.test_normalized_locale_and_latest_published",
+          "tests.test_documents.DatasheetTests.test_public_url_survives_new_revision",
+          "tests.test_documents.DatasheetTests.test_unsafe_assets"
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "output": "test_loads_two_normalized_products (tests.test_catalog.CatalogTests.test_loads_two_normalized_products) ... ok\ntest_rejects_invalid_fields (tests.test_catalog.CatalogTests.test_rejects_invalid_fields) ... ok\ntest_rejects_invalid_headers_and_empty_catalogs (tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs) ... ok\ntest_rejects_invalid_wattage (tests.test_catalog.CatalogTests.test_rejects_invalid_wattage) ... ok\ntest_rejects_malformed_records (tests.test_catalog.CatalogTests.test_rejects_malformed_records) ... ok\ntest_rejects_normalized_duplicate (tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate) ... ok\ntest_reports_physical_line_after_multiline_record (tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record) ... ok\ntest_ambiguous_highest_revision (tests.test_documents.DatasheetTests.test_ambiguous_highest_revision) ... ok\ntest_english_fallback (tests.test_documents.DatasheetTests.test_english_fallback) ... ok\ntest_invalid_requests (tests.test_documents.DatasheetTests.test_invalid_requests) ... ok\ntest_no_match (tests.test_documents.DatasheetTests.test_no_match) ... ok\ntest_normalized_locale_and_latest_published (tests.test_documents.DatasheetTests.test_normalized_locale_and_latest_published) ... ok\ntest_public_url_survives_new_revision (tests.test_documents.DatasheetTests.test_public_url_survives_new_revision) ... ok\ntest_unsafe_assets (tests.test_documents.DatasheetTests.test_unsafe_assets) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n",
+        "exit_code": 0,
+        "elapsed_seconds": 0.188
+      },
+      "verification": {
+        "passed": true,
+        "tests_run": 20,
+        "passed_tests": [
+          "tests.test_catalog.CatalogTests.test_loads_two_normalized_products",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_fields",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs",
+          "tests.test_catalog.CatalogTests.test_rejects_invalid_wattage",
+          "tests.test_catalog.CatalogTests.test_rejects_malformed_records",
+          "tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate",
+          "tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record",
+          "tests.test_documents.DatasheetTests.test_ambiguous_highest_revision",
+          "tests.test_documents.DatasheetTests.test_english_fallback",
+          "tests.test_documents.DatasheetTests.test_invalid_requests",
+          "tests.test_documents.DatasheetTests.test_no_match",
+          "tests.test_documents.DatasheetTests.test_normalized_locale_and_latest_published",
+          "tests.test_documents.DatasheetTests.test_public_url_survives_new_revision",
+          "tests.test_documents.DatasheetTests.test_unsafe_assets",
+          "tests.test_leads.QuoteTests.test_conflicting_replays_preserve_original",
+          "tests.test_leads.QuoteTests.test_normalized_replay_stores_one_row",
+          "tests.test_leads.QuoteTests.test_rejects_invalid_fields",
+          "tests.test_leads.QuoteTests.test_request_ids_are_case_sensitive",
+          "tests.test_leads.QuoteTests.test_requires_explicit_consent",
+          "tests.test_leads.QuoteTests.test_routes_and_persistence"
+        ],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "output": "test_loads_two_normalized_products (tests.test_catalog.CatalogTests.test_loads_two_normalized_products) ... ok\ntest_rejects_invalid_fields (tests.test_catalog.CatalogTests.test_rejects_invalid_fields) ... ok\ntest_rejects_invalid_headers_and_empty_catalogs (tests.test_catalog.CatalogTests.test_rejects_invalid_headers_and_empty_catalogs) ... ok\ntest_rejects_invalid_wattage (tests.test_catalog.CatalogTests.test_rejects_invalid_wattage) ... ok\ntest_rejects_malformed_records (tests.test_catalog.CatalogTests.test_rejects_malformed_records) ... ok\ntest_rejects_normalized_duplicate (tests.test_catalog.CatalogTests.test_rejects_normalized_duplicate) ... ok\ntest_reports_physical_line_after_multiline_record (tests.test_catalog.CatalogTests.test_reports_physical_line_after_multiline_record) ... ok\ntest_ambiguous_highest_revision (tests.test_documents.DatasheetTests.test_ambiguous_highest_revision) ... ok\ntest_english_fallback (tests.test_documents.DatasheetTests.test_english_fallback) ... ok\ntest_invalid_requests (tests.test_documents.DatasheetTests.test_invalid_requests) ... ok\ntest_no_match (tests.test_documents.DatasheetTests.test_no_match) ... ok\ntest_normalized_locale_and_latest_published (tests.test_documents.DatasheetTests.test_normalized_locale_and_latest_published) ... ok\ntest_public_url_survives_new_revision (tests.test_documents.DatasheetTests.test_public_url_survives_new_revision) ... ok\ntest_unsafe_assets (tests.test_documents.DatasheetTests.test_unsafe_assets) ... ok\ntest_conflicting_replays_preserve_original (tests.test_leads.QuoteTests.test_conflicting_replays_preserve_original) ... ok\ntest_normalized_replay_stores_one_row (tests.test_leads.QuoteTests.test_normalized_replay_stores_one_row) ... ok\ntest_rejects_invalid_fields (tests.test_leads.QuoteTests.test_rejects_invalid_fields) ... ok\ntest_request_ids_are_case_sensitive (tests.test_leads.QuoteTests.test_request_ids_are_case_sensitive) ... ok\ntest_requires_explicit_consent (tests.test_leads.QuoteTests.test_requires_explicit_consent) ... ok\ntest_routes_and_persistence (tests.test_leads.QuoteTests.test_routes_and_persistence) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.167s\n\nOK\n",
+        "exit_code": 0,
+        "elapsed_seconds": 0.406
+      }
+    }
+  ],
+  "ticket_sha256": "e68ca0fba0ec824f9831ef4d3b332dcac6c0c3093d32c5f27ec0bfa27fbe2066",
+  "elapsed_seconds": 57.578,
+  "usage": {
+    "input_tokens": 22794,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2399,
+    "reasoning_output_tokens": 54
+  },
+  "usage_complete": true
+}
