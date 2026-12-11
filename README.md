@@ -66,6 +66,22 @@ python -m factory verify
 
 Return to the submitted snapshot with `git switch main`.
 
+## Reviewer-style validation
+
+Three additional tickets exercised a clean ZIP extracted into a Windows path containing spaces. Separate assertions checked the generated search and reservation behavior.
+
+| Scenario | Observed result |
+| --- | --- |
+| Missing datasheet attachment | Returned an actionable blocked result. The checkout stayed clean and ready for another ticket. |
+| Local product search immediately after the blocker | Passed 26 tests, including the existing suite. The input ticket file stayed outside the commit. |
+| Inventory reservation from an empty platform | Passed 6 tests. Independent checks also covered insufficient stock, invalid quantities and unchanged inputs. |
+
+The [reviewer validation](examples/reviewer-validation.json) records the ticket text, measured usage and outcomes for these checks. The recorded demo totals above cover the three sequential tickets.
+
+### Regression safeguard validation
+
+A controlled draft tried to replace a committed catalog test, and the factory rejected it. The separate regression suite also exercised a broken catalog against all 20 committed tests and rejected the change. The successful search ticket then passed those same 20 preserved tests in a separate process and 26 tests in the full suite.
+
 ## How it works
 
 ```text
